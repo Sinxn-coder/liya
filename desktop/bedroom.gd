@@ -696,9 +696,10 @@ func apply_clock_lighting() -> void:
 		mat.set_shader_parameter("sun_color",sun_color)
 		mat.set_shader_parameter("room_ambient",room_ambient)
 		mat.set_shader_parameter("window_glow",window_glow)
-	materials["View"].set_shader_parameter("solar",solar)
-	materials["View"].set_shader_parameter("lunar",lunar)
-	materials["View"].set_shader_parameter("moonlight",moonlight)
+	for pane: ShaderMaterial in [materials["View"],extension.hall_view,extension.living_view]:
+		pane.set_shader_parameter("solar",solar)
+		pane.set_shader_parameter("lunar",lunar)
+		pane.set_shader_parameter("moonlight",moonlight)
 	window_tint()
 
 func window_tint() -> void:

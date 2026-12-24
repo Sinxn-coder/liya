@@ -36,6 +36,8 @@ Use **Ask LIYA** to [send her to the bed](docs/world/liya-room-goals.mp4). Click
 
 The bedroom door opens onto a 1.94 m wide hallway. The oak arch leads to an unfurnished 6.16 × 5.04 m living room. [Watch LIYA walk there](docs/world/liya-ground.mp4). She opens the hinged door from either side and waits for clearance before walking through. Click the closed door to ask her to open it. In **Walk as LIYA**, **E** by the bedroom door also starts her reach. In the free **Walk** camera, **E** operates the door directly.
 
+Turn left in the hallway to see the garden bridge through the round window. Walk through the arch for a wide view of the bay. At dusk the garden lantern lights up and the lighthouse starts flashing. All three [window paintings](docs/world/wall-art.md) follow the house clock and work offline.
+
 Run `.local\venv\Scripts\python.exe -m tools.launch_bedroom --hall-preview` to start facing the arch. The [Blender generator](tools/ground_floor.py) writes `.local/world/GroundFloor.blend` and `desktop/groundfloor.glb`.
 
 [Watch LIYA move around the bedroom](docs/world/room-actions.mp4). Choose **Chair**, **Desk**, **Sofa**, **Bed** or **Wardrobe** to send her to the next activity. She finishes releasing what she’s holding, stands if needed and walks there in the same outfit. **Walk as LIYA** returns control to you. Her steps use short, quiet recordings, with softer contacts on the rugs.

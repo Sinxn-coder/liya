@@ -5,6 +5,7 @@ render_mode unshaded, cull_disabled;
 // 9 enamel, 10 mount, 11 print, 12 landscape, 14 lamp, 15 washi,
 // 16 blush petal shade, 17 frosted roof glow, 18 starry bulb glow
 uniform int finish;
+uniform int landscape : hint_enum("Bedroom","Garden","Coast") = 0;
 uniform vec2 solar;
 uniform vec2 lunar;
 uniform float moonlight;
@@ -53,14 +54,33 @@ float ocean_glint(vec2 uv, float center_x, float t) {
     return exp(-line*line)*(.18+.72*glint+.10*wave);
 }
 
+// The maples shelter the pond. Tint the entire canopy with the local light,
+// keeping the stone lantern visible as the garden falls into blue shade.
+vec3 garden_view(vec2 uv, vec3 base) {
+    vec3 leaf = base * mix(vec3(1.), vec3(1.05,.89,.86), dawn_mix);
+    leaf = mix(leaf, base*vec3(1.05,.72,.56)+vec3(.05,.025,.07), sunset_mix);
+    float dusk = smoothstep(.10,.94,1.-sky_day)*(1.-.30*sunset_mix);
+    vec3 night = base*vec3(.24,.33,.55)+vec3(.014,.032,.074);
+    vec2 lamp = (uv-vec2(.126,.518))*vec2(1.,.93);
+    float warm = exp(-dot(lamp,lamp)*720.);
+    float grille = (1.-smoothstep(.014,.019,max(abs(lamp.x),abs(lamp.y))))*smoothstep(.56,.92,base.r);
+    night += vec3(1.,.61,.21)*(.35*warm+.61*grille);
+    return mix(leaf,night,dusk);
+}
+
 vec3 sky_panorama(vec2 uv, vec3 base) {
+    bool coast = landscape == 2;
     float luma = dot(base, vec3(.299, .587, .114));
     float pink = smoothstep(.03, .16, base.r - base.g) * smoothstep(.42, .72, base.r);
-    float upper = 1. - smoothstep(.48, .595, uv.y);
+    float upper = coast ? 1.-smoothstep(.40,.48,uv.y) : 1.-smoothstep(.48,.595,uv.y);
     float is_sky = upper * smoothstep(.05, .24, base.b - base.r) * (1. - pink);
     float is_cloud = upper * smoothstep(.50, .86, luma) * (1. - .76 * is_sky) * (1. - pink);
     float is_sea = smoothstep(.58, .6, uv.y) * (1. - smoothstep(.645, .695, uv.y))
         * smoothstep(.05, .22, base.b - base.r) * (1. - pink);
+    if (coast) {
+        is_sea = smoothstep(.48,.49,uv.y)*(1.-smoothstep(.68,.81,uv.y))
+            * smoothstep(.14,.41,base.b-base.r)*smoothstep(.25,.53,base.g);
+    }
     float horizon = smoothstep(.06, .57, uv.y);
     float night = 1. - sky_day;
     float deep_night = smoothstep(.24, .92, night);
@@ -143,17 +163,25 @@ vec3 sky_panorama(vec2 uv, vec3 base) {
         // Horizontal shimmering silver moonlight path on the ocean beneath the moon.
         night_col += vec3(.72,.83,1.) * ocean_glint(uv,moon_p.x,TIME)*is_sea*moonlight*.83;
 
-        // Warm cozy coastal town lights and glowing house windows after dusk.
-        float town_band = smoothstep(.645, .675, uv.y) * (1. - smoothstep(.715, .755, uv.y));
-        float speck = star_layer(uv * vec2(1., 1.4), vec2(120., 68.), TIME * .25);
-        night_col += vec3(1., .80, .44) * speck * town_band * (1. - pink) * deep_night * .85;
-        float house_band = smoothstep(.70, .75, uv.y) * (1. - smoothstep(.92, .97, uv.y));
-        float win_pane = smoothstep(.32, .56, luma) * (1. - smoothstep(.74, .88, luma))
-            * (1. - smoothstep(.06, .16, abs(base.r - base.b))) * (1. - pink);
-        vec2 cell = uv*vec2(89.,53.);
-        vec2 pane = abs(fract(cell)-.5);
-        float lit_cell = step(.81,hash21(floor(cell)))*(1.-smoothstep(.2,.29,max(pane.x,pane.y)));
-        night_col = mix(night_col, vec3(1.,.82,.48),win_pane*house_band*lit_cell*deep_night*.61);
+        if (coast) {
+            // A lighthouse lens sweeps past the viewer every eight seconds.
+            float radius = length((uv-vec2(.636,.412))*vec2(2.,1.));
+            float beam = pow(.5+.5*cos(TIME*.785398),14.);
+            float lens = 1.-smoothstep(.004,.009,radius);
+            night_col += vec3(1.,.83,.49)*(.32+.68*beam)*(lens+.63*exp(-radius*37.));
+        } else {
+            // Warm cozy coastal town lights and glowing house windows after dusk.
+            float town_band = smoothstep(.645, .675, uv.y) * (1. - smoothstep(.715, .755, uv.y));
+            float speck = star_layer(uv * vec2(1., 1.4), vec2(120., 68.), TIME * .25);
+            night_col += vec3(1., .80, .44) * speck * town_band * (1. - pink) * deep_night * .85;
+            float house_band = smoothstep(.70, .75, uv.y) * (1. - smoothstep(.92, .97, uv.y));
+            float win_pane = smoothstep(.32, .56, luma) * (1. - smoothstep(.74, .88, luma))
+                * (1. - smoothstep(.06, .16, abs(base.r - base.b))) * (1. - pink);
+            vec2 cell = uv*vec2(89.,53.);
+            vec2 pane = abs(fract(cell)-.5);
+            float lit_cell = step(.81,hash21(floor(cell)))*(1.-smoothstep(.2,.29,max(pane.x,pane.y)));
+            night_col = mix(night_col, vec3(1.,.82,.48),win_pane*house_band*lit_cell*deep_night*.61);
+        }
 
         // Keep sunset glow blending warmly through dusk before deep night takes over.
         float night_blend = smoothstep(.08, .92, night) * (1. - .35 * sunset_mix);
@@ -193,23 +221,25 @@ void fragment() {
     vec3 color;
     if (finish==12) {
         // Project the painting behind the opening. Ease into its edges on steep sight lines.
-        if(CAMERA_POSITION_WORLD.x < -2.47) {
+        if(landscape == 0 && CAMERA_POSITION_WORLD.x < -2.47) {
             discard;
         }
         vec2 angle = vec2(atan(v.z,v.x),asin(clamp(v.y,-1.,1.)));
         vec2 delta = angle*vec2(.156,.235)+vec2(-z*.337,(1.60-p.y)*.544)+vec2(0.,.072);
-        // The fixed panes use the same sky, facing west in the hall and
-        // north in the living room. Their UVs frame different parts of it.
-        bool fixed_pane = p.z < -2.78;
-        bool north = p.z < -9.94;
+        bool fixed_pane = landscape != 0;
+        bool north = landscape == 2;
         if (fixed_pane) {
+            // Undo the Blender UV insets. Fit square art to the circle and
+            // a 2:1 painting to 4.2 x 2.044 m glass, with room to look around.
+            vec2 crop = north ? vec2(1.,2.*2.044/4.2/.82) : 1./vec2(.62,.92);
             float yaw = north ? atan(-v.x,v.z) : angle.x;
-            delta = (UV-.5)*.91+vec2(yaw*.112,angle.y*.165);
+            delta = (UV-.5)*crop*.90+vec2(yaw*.09,angle.y*.13);
         }
         vec2 excess = max(vec2(.0),abs(delta)-.396);
         vec2 uv = .5+sign(delta)*(min(vec2(.396),abs(delta))+.10*(1.-exp(-10.*excess)));
         vec2 clamped = clamp(uv,vec2(.003),vec2(.997));
-        color = sky_panorama(clamped, paint(clamped));
+        vec3 pigment = paint(clamped);
+        color = landscape == 1 ? garden_view(clamped,pigment) : sky_panorama(clamped,pigment);
         // A few wind-blown petals drift between the distant houses and the glass.
         vec2 drift = uv*vec2(4.,2.)-vec2(.094,.145)*TIME;
         drift.x += .21*sin(6.*uv.y+TIME);

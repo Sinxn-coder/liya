@@ -121,6 +121,10 @@ func check_clock_and_roof_lights() -> void:
 	verify(float(house.materials["View"].get_shader_parameter("sunset_mix"))>.9,"Sunset mix missed at 18:06")
 	house.set_clock_hour(22.5)
 	verify(float(house.materials["View"].get_shader_parameter("sky_day"))<.05,"Night sky_day did not drop")
+	for window: ShaderMaterial in [house.extension.hall_view,house.extension.living_view]:
+		for uniform_name: String in ["sky_day","sunset_mix","solar","lunar","moonlight"]:
+			verify(window.get_shader_parameter(uniform_name)==house.materials["View"].get_shader_parameter(uniform_name),
+				"Ground floor window lost clock sync for "+uniform_name)
 	verify(float(house.materials["Floor"].get_shader_parameter("roof_lamp"))>.95,"Night auto roof_lamp did not turn on")
 	verify(float(house.bed.surfaces["Duvet"][0].get_shader_parameter("sky_day"))<.05,"Bed missed night clock update")
 	verify(float(house.materials["Voile"].get_shader_parameter("roof_lamp"))>.95,"Curtains missed roof_lamp update")
@@ -155,6 +159,17 @@ func check_rug() -> void:
 func check_window() -> void:
 	for key: String in ["View","Art"]:
 		verify(house.materials[key].get_shader_parameter("picture") is Texture2D,"Missing "+key)
+	var views: Dictionary[String,String] = {"MoonView":"hall_garden","GardenView":"living_coast"}
+	for key: String in views:
+		var frame: MeshInstance3D = house.extension.find_child(key,true,false) as MeshInstance3D
+		verify(frame!=null,"Missing "+key)
+		if frame==null:
+			continue
+		var view: ShaderMaterial = frame.get_surface_override_material(0) as ShaderMaterial
+		var image: Texture2D = load("res://surfaces/"+views[key]+".png") as Texture2D
+		verify(view!=null and image!=null and view.get_shader_parameter("picture")==image,"Wrong view on "+key)
+	verify(house.materials["View"].get_shader_parameter("picture")==preload("res://surfaces/spring_view.png"),
+		"Bedroom panorama changed")
 	var pane: Vector2 = house.eye.unproject_position(Vector3(-2.30,1.51,.48))
 	var curtain: Vector2 = house.eye.unproject_position(Vector3(-2.161,1.51,1.24))
 	house.click_object(pane)
