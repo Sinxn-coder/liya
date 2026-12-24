@@ -1,0 +1,67 @@
+﻿{
+    "textures/pine_tree_01_bark_nor_gl_1k.jpg":  {
+                                                     "url":  "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/pine_tree_01/pine_tree_01_bark_nor_gl_1k.jpg",
+                                                     "md5":  "bb6e3a6eea777d992cef48fabfdc538c",
+                                                     "size":  1016849
+                                                 },
+    "textures/pine_tree_01_bark_diff_1k.jpg":  {
+                                                   "url":  "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/pine_tree_01/pine_tree_01_bark_diff_1k.jpg",
+                                                   "md5":  "7d3a558ed614c7e75594c7be3bf80311",
+                                                   "size":  725265
+                                               },
+    "textures/pine_tree_01_bark_arm_1k.jpg":  {
+                                                  "url":  "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/pine_tree_01/pine_tree_01_bark_arm_1k.jpg",
+                                                  "md5":  "21d1abd15e40951825a4f3da110b20ea",
+                                                  "size":  801278
+                                              },
+    "textures/pine_tree_01_trunk_a_nor_gl_1k.jpg":  {
+                                                        "url":  "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/pine_tree_01/pine_tree_01_trunk_a_nor_gl_1k.jpg",
+                                                        "md5":  "41b92112b3b9a48eb2e1b4b3562dd937",
+                                                        "size":  997355
+                                                    },
+    "textures/pine_tree_01_trunk_a_diff_1k.jpg":  {
+                                                      "url":  "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/pine_tree_01/pine_tree_01_trunk_a_diff_1k.jpg",
+                                                      "md5":  "304f688bc8212f90a39a3b77f6065ee5",
+                                                      "size":  789806
+                                                  },
+    "textures/pine_tree_01_trunk_a_arm_1k.jpg":  {
+                                                     "url":  "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/pine_tree_01/pine_tree_01_trunk_a_arm_1k.jpg",
+                                                     "md5":  "03e83e31fb6ef8e4c759017bf059149b",
+                                                     "size":  788967
+                                                 },
+    "textures/pine_tree_01_twig_nor_gl_1k.jpg":  {
+                                                     "url":  "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/pine_tree_01/pine_tree_01_twig_nor_gl_1k.jpg",
+                                                     "md5":  "972d28f52f07ea271792b5bfbb8a3286",
+                                                     "size":  797935
+                                                 },
+    "textures/pine_tree_01_twig_diff_1k.jpg":  {
+                                                   "url":  "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/pine_tree_01/pine_tree_01_twig_diff_1k.jpg",
+                                                   "md5":  "b6e5f4e8c228c275e5ff75cb165c2e1f",
+                                                   "size":  510932
+                                               },
+    "textures/pine_tree_01_twig_arm_1k.jpg":  {
+                                                  "url":  "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/pine_tree_01/pine_tree_01_twig_arm_1k.jpg",
+                                                  "md5":  "4623cfe77824b66098cdff4f2213ef10",
+                                                  "size":  474787
+                                              },
+    "textures/pine_tree_01_trunk_b_nor_gl_1k.jpg":  {
+                                                        "url":  "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/pine_tree_01/pine_tree_01_trunk_b_nor_gl_1k.jpg",
+                                                        "md5":  "310666823cba305dd25d1494fbe73877",
+                                                        "size":  915273
+                                                    },
+    "textures/pine_tree_01_trunk_b_diff_1k.jpg":  {
+                                                      "url":  "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/pine_tree_01/pine_tree_01_trunk_b_diff_1k.jpg",
+                                                      "md5":  "00ad0c0643a4e6b34914b8ac05cc28cb",
+                                                      "size":  687662
+                                                  },
+    "textures/pine_tree_01_trunk_b_arm_1k.jpg":  {
+                                                     "url":  "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/pine_tree_01/pine_tree_01_trunk_b_arm_1k.jpg",
+                                                     "md5":  "4275bc6e1f13b5195b64e9e3b63cf5a2",
+                                                     "size":  732269
+                                                 },
+    "pine_tree_01.bin":  {
+                             "url":  "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/pine_tree_01/pine_tree_01.bin",
+                             "md5":  "3079e56cc48c57d8ba530d005e86bae6",
+                             "size":  948849556
+                         }
+}

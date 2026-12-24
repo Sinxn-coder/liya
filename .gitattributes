@@ -1,0 +1,8 @@
+# Preserve the exact bytes checked by runtime/verify.py and the motion loader.
+desktop/poses.json -text
+*.glb binary
+*.bin binary
+*.hdr binary
+*.wav binary
+*.jpg binary
+*.png binary

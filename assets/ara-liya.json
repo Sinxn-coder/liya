@@ -1,0 +1,28 @@
+{
+  "kind": "ara-character",
+  "version": 1,
+  "preset": "The Female Executive",
+  "params": {
+    "name": "Liya",
+    "gender": 0,
+    "seed": 37,
+    "ageYears": 27,
+    "asian": 0.84,
+    "caucasian": 0.16,
+    "african": 0,
+    "accessories": [],
+    "carry": "none",
+    "hair": "toigo_curled_under_bob_with_bangs",
+    "hairTint": "#503933",
+    "outfit": "female_casualsuit01",
+    "top": "none",
+    "bottom": "none",
+    "jacket": "none",
+    "shoes": "loafers",
+    "faceShapes": true,
+    "speechShapes": true,
+    "makeup": 0.29,
+    "detail": "high",
+    "expression": "neutral"
+  }
+}

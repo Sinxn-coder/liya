@@ -1,0 +1,11 @@
+{
+ "FileVersion": 3,
+ "EngineAssociation": "5.9",
+ "Category": "Rendering",
+ "Description": "Local LIYA rendering and animation study",
+ "Plugins": [
+  {"Name":"MetaHumanCharacter","Enabled":true},
+  {"Name":"PythonScriptPlugin","Enabled":true},
+  {"Name":"EditorScriptingUtilities","Enabled":true}
+ ]
+}
