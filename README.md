@@ -38,6 +38,8 @@ The bedroom door opens onto a 1.94 m wide hallway. The oak arch leads to an unfu
 
 Turn left in the hallway to see the garden bridge through the round window. Walk through the arch for a wide view of the bay. At dusk the garden lantern lights up and the lighthouse starts flashing. All three [window paintings](docs/world/wall-art.md) follow the house clock and work offline.
 
+Run `.local\venv\Scripts\pythonw.exe -m tools.launch_bedroom --window-preview` to start at the living room window with live local lighting. Add `--from-dawn` to watch the day from 04:45 to the current time at two seconds per hour. The clock returns to live time automatically.
+
 Run `.local\venv\Scripts\python.exe -m tools.launch_bedroom --hall-preview` to start facing the arch. The [Blender generator](tools/ground_floor.py) writes `.local/world/GroundFloor.blend` and `desktop/groundfloor.glb`.
 
 [Watch LIYA move around the bedroom](docs/world/room-actions.mp4). Choose **Chair**, **Desk**, **Sofa**, **Bed** or **Wardrobe** to send her to the next activity. She finishes releasing what she’s holding, stands if needed and walks there in the same outfit. **Walk as LIYA** returns control to you. Her steps use short, quiet recordings, with softer contacts on the rugs.

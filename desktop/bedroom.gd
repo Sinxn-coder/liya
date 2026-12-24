@@ -375,6 +375,15 @@ func _ready() -> void:
 		controls.room_status("Ask LIYA to open the bedroom door or walk to the living room.")
 		status_seconds = 12.
 		update_view()
+	if "--window-preview" in OS.get_cmdline_user_args() and not review:
+		show_furniture("walk")
+		viewer.position = Vector3(.78,0.,-7.56)
+		yaw = 0.
+		pitch = -.044
+		eye.fov = 60.
+		update_view()
+		if "--from-dawn" in OS.get_cmdline_user_args() and clock_override<0.:
+			preview_daylight()
 	if "--bed-preview" in OS.get_cmdline_user_args() and not review:
 		wardrobe.wear("Original")
 		show_furniture("bed")
@@ -594,6 +603,16 @@ func frame_hinge() -> void:
 func system_hour() -> float:
 	var now: Dictionary = Time.get_datetime_dict_from_system()
 	return float(now.hour)+float(now.minute)/60.+float(now.second)/3600.
+
+func preview_daylight() -> void:
+	# Begin at the most recent dawn, even when launched just after midnight.
+	const DAWN: float = 4.75
+	var hours: float = fposmod(system_hour()-DAWN,24.)
+	var seconds: float = maxf(1.,hours*2.)
+	set_clock_hour(DAWN)
+	var preview: Tween = create_tween()
+	preview.tween_method(set_clock_hour,DAWN,DAWN+hours+seconds/3600.,seconds)
+	preview.tween_callback(clear_clock_override)
 
 func set_clock_hour(hour: float) -> void:
 	clock_override = fposmod(hour,24.)
